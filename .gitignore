@@ -1,0 +1,14 @@
+# Rust 构建产物
+/target/
+
+# 个人知识库数据（不开源）
+/kg_db/
+/backups/
+/exports/
+
+# 编辑器 / 系统
+.DS_Store
+.idea/
+.vscode/
+*.log
+.env

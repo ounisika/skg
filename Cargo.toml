@@ -1,0 +1,36 @@
+[package]
+name = "exam_kg"
+version = "0.1.0"
+edition = "2021"
+description = "学习图谱：基于 kuzu 图数据库的考研数学知识库，原生 Rust GUI"
+license = "MIT"
+repository = "https://github.com/ounisika/skg"
+readme = "README.md"
+keywords = ["knowledge-graph", "kuzu", "egui", "study-notes", "macos"]
+categories = ["gui", "database"]
+
+[dependencies]
+kuzu = "0.7"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+# embedding 接口（DashScope / OpenAI 兼容），blocking 模式
+reqwest = { version = "0.12", features = ["json", "blocking"] }
+anyhow = "1.0"
+# 原生 GUI（M1）
+eframe = "0.38"
+ttf-parser = "0.25"
+pulldown-cmark = "0.13"
+# 公式渲染（纯 Rust）：LaTeX -> SVG -> 位图
+ratex-parser = "0.1.16"
+ratex-layout = "0.1.16"
+ratex-svg = { version = "0.1.16", features = ["embed-fonts"] }
+resvg = { version = "0.51", default-features = false }
+
+[profile.dev]
+# 行号级调试信息，比默认 full 小很多
+debug = "line-tables-only"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["NSVisualEffectView", "NSView", "NSResponder", "NSWindow", "NSColor"] }
+raw-window-handle = "0.6"
