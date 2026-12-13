@@ -10,7 +10,7 @@
 
 - **关系图谱**：Neo4j 风格力导向布局，拖动平移、滚轮/捏合缩放、缩放按钮、悬停信息
 - **图谱过滤**：按知识点类型（概念 / 公式 / 题型 / 易错）和章节筛选，标题实时显示可见数量
-- **知识点详情**：Markdown 渲染，`$$...$$` 公式用 [ratex](https://github.com/ratex/ratex) 排版成图片，行内 `$...$` 转成 Unicode 近似
+- **知识点详情**：Markdown 渲染，`$$...$$` 公式用 [ratex](https://github.com/erweixin/RaTeX) 排版成图片，行内 `$...$` 转成 Unicode 近似
 - **语义相似**：调用 DashScope（OpenAI 兼容）embedding，详情页显示余弦最近的前 5 个知识点，可点击跳转
 - **编辑**：新增 / 编辑 / 删除知识点，添加 / 删除关系，查看原始 Markdown
 - **本地存储**：嵌入式图数据库 [kuzu](https://kuzudb.com/)，每天首次启动自动备份，支持 JSON 导出/导入
